@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b40">
+<title>BODY LAB｜身體變化實驗室</title>
+<style>
+:root{--bg:#eef4f2;--paper:#fff;--ink:#183739;--muted:#597478;--primary:#167a70;--accent:#e0f2e8;--line:#dbe7e3;--dark:#123b40;--shadow:0 8px 28px #193b3d0b;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px}
+*{box-sizing:border-box}body{margin:0}button,select,textarea{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #38a197;outline-offset:2px}button{border:0}header{background:var(--dark);color:white;padding:24px max(24px,calc((100vw - 1240px)/2));display:flex;align-items:center;gap:16px;justify-content:space-between}header .brand{display:flex;align-items:center;gap:15px}.mark{width:48px;height:48px;border-radius:14px;background:#b2eed6;color:var(--dark);display:grid;place-items:center;font-size:25px;font-weight:900}header h1{margin:0;font-size:clamp(21px,3vw,31px);letter-spacing:.04em}header small{display:block;color:#b2d4ce;font-size:12px;letter-spacing:.22em;font-weight:700;margin-bottom:4px}.header-tag{font-size:13px;border:1px solid #76aaa1;border-radius:100px;padding:8px 13px;white-space:nowrap;color:#dcf7e9}main{max-width:1280px;margin:0 auto;padding:20px 24px 40px}.shell{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(365px,1fr);gap:18px;align-items:start}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px}.topline{display:flex;align-items:center;gap:10px;margin-bottom:16px}.number{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:var(--dark);color:white;font-size:13px;font-weight:800}.topline h2{margin:0;font-size:19px}.subtle{color:var(--muted);font-size:12px;line-height:1.55;margin:0}.field{display:flex;flex-direction:column;gap:6px;min-width:0}label,.label{font-size:13px;color:#3d5d60;font-weight:700}select{color:var(--ink);width:100%;min-height:44px;padding:9px 12px;border:1px solid #cadbd6;border-radius:11px;background:#f8faf9;font-size:14px;font-weight:600}select:hover{border-color:var(--primary)}.profile-wrap{display:grid;grid-template-columns:1fr;gap:13px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#e8f4ee;border-radius:14px;padding:13px}.metric:nth-child(2){background:#edf1f5}.metric .mlabel{font-size:12px;color:#486763;font-weight:700}.metric .num{font-size:clamp(23px,3vw,32px);font-weight:850;letter-spacing:-.06em;line-height:1.25;white-space:nowrap}.metric .unit{font-size:11px;font-weight:500;color:#567773;letter-spacing:0;margin-left:3px}.profile-data{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line);padding:5px 9px;border-radius:100px;background:#f8faf9;font-size:12px;font-weight:650;color:#4b686a}.steps{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}.steps button{padding:10px 13px;background:#edf3f1;border-radius:10px;color:#3f605f;font-size:14px;font-weight:700;flex:1;white-space:nowrap}.steps button[aria-selected=true]{background:var(--primary);color:#fff}.steps button:hover{filter:brightness(.96)}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.stack{display:grid;gap:18px}.right{position:sticky;top:12px;display:grid;gap:18px}.scene{background:linear-gradient(165deg,#eaf5ef 0%,#f5f9f6 100%);border:1px solid #d9eae0;border-radius:16px;padding:8px 10px 4px;position:relative}.scene .duo{display:grid;grid-template-columns:1fr 1fr;gap:0}.figure{text-align:center;position:relative}.figure .f-label{margin-top:7px;color:#54726d;font-size:12px;letter-spacing:.06em;font-weight:800}.figure svg{display:block;width:100%;height:238px}.figure:first-child svg{opacity:.65}.figure .caption{font-weight:750;color:#355951;font-size:13px;margin:-4px 0 11px}.scene-status{margin:10px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.scene-status strong{font-size:17px}.scene-status .duration-pill{font-size:12px;padding:5px 9px;background:#e4ece8;border-radius:20px;color:#42625b;white-space:nowrap}.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:7px}.timeline button{border:1px solid #d7e5e0;min-height:42px;background:#f7faf8;color:#486965;border-radius:8px;padding:6px 3px;font-size:12px;font-weight:700}.timeline button[aria-checked=true]{color:white;background:var(--primary);border-color:var(--primary)}.scene-status p{margin:0}.timeline button:hover{border-color:var(--primary)}.fineprint{font-size:11px;color:#68827f;line-height:1.5;margin:12px 0 0}.menu-display{display:grid;gap:14px}.menu-list{border:1px solid var(--line);border-radius:13px;padding:10px 14px}.menu-list h3{font-size:13px;margin:0 0 5px;color:var(--primary)}.menu-list dl{margin:0;display:grid;grid-template-columns:1fr 1.6fr;font-size:13px;gap:0}.menu-list dt,.menu-list dd{margin:0;border-bottom:1px solid #edf2ef;padding:6px 5px;overflow-wrap:anywhere}.menu-list dt{color:var(--muted)}.menu-list dd{font-weight:600}.menu-list dt:last-of-type,.menu-list dd:last-of-type{border:0}textarea{resize:vertical;min-height:75px;padding:10px 12px;color:var(--ink);border:1px solid #cadbd6;background:#f8faf9;border-radius:10px;width:100%}.actions{display:flex;flex-wrap:wrap;gap:8px}.action{border-radius:10px;padding:10px 15px;font-size:14px;font-weight:750;background:var(--primary);color:white}.action.secondary{background:#e5efeb;color:var(--ink)}.status-message{min-height:18px;font-size:12px;color:var(--primary);margin:0}details{background:#f8faf9;border:1px solid var(--line);border-radius:12px;margin-top:18px;padding:12px 15px;color:#55736e;font-size:12px;line-height:1.7}summary{cursor:pointer;font-weight:700}details p{margin:8px 0}details a{color:var(--primary)}footer{font-size:12px;color:#698480;text-align:center;padding:15px} [hidden]{display:none!important}
+@media(max-width:850px){header{padding:18px 16px}.header-tag{display:none}main{padding:15px 12px 28px}.shell{grid-template-columns:1fr}.right{position:static;grid-row:1;grid-template-columns:1fr}.figure svg{height:200px}.card{padding:16px}.right .card{padding:14px}.topline{margin-bottom:12px}}
+@media(max-width:425px){:root{font-size:14px}.mark{width:39px;height:39px;font-size:21px}.choices{gap:10px}.steps{gap:4px}.steps button{font-size:12px;padding:9px 6px}.figure svg{height:178px}.scene-status strong{font-size:15px}.timeline button{font-size:11px}.metric .num{font-size:25px}.card{padding:13px}select{font-size:13px;padding:8px 6px}.header h1{font-size:20px}}
+@media print{header,footer,.right,#profileCard,.steps,.topline,.actions,.status-message,details{display:none!important}body,main{background:white;margin:0;padding:0}.shell,.stack,.card{display:block;max-width:none;border:0;box-shadow:none;padding:0}#menuPanel{display:block!important}#formPanel{display:none!important}.menu-list{break-inside:avoid}textarea{border:0;resize:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark" aria-hidden="true">B</div><div><small>BODY LAB / HEALTH SCIENCE</small><h1>身體變化實驗室</h1></div></div><span class="header-tag">九年級健康教育</span></header>
+<main>
+<div class="shell">
+<div class="stack">
+<section class="card" id="profileCard">
+<div class="topline"><span class="number">01</span><h2>選擇虛擬人物</h2></div>
+<div class="profile-wrap">
+<div class="field"><label for="person">人物設定</label><select id="person"></select></div>
+<div class="profile-data" id="profileData" aria-live="polite"></div>
+<div class="field"><label for="pal">整日身體活動程度</label><select id="pal"><option value="0">活動較少</option><option value="1" selected>低度活動</option><option value="2">活躍</option><option value="3">非常活躍</option></select></div>
+<div class="metrics" aria-live="polite"><div class="metric"><div class="mlabel">每日估計消耗（TEE）</div><div class="num" id="tee">—</div></div><div class="metric"><div class="mlabel">每日估計需求（EER）</div><div class="num" id="eer">—</div></div></div>
+<p class="subtle">需求包含生長發育所需的能量。</p>
+</div>
+</section>
+<section class="card" id="lifeCard">
+<div class="topline"><span class="number">02</span><h2>選擇一天的生活</h2></div>
+<div class="steps" role="tablist" aria-label="生活分類">
+<button role="tab" id="tab-food" data-tab="food" aria-selected="true" aria-controls="formPanel">飲食</button><button role="tab" id="tab-move" data-tab="move" aria-selected="false" aria-controls="formPanel">活動</button><button role="tab" id="tab-rest" data-tab="rest" aria-selected="false" aria-controls="formPanel">作息</button><button role="tab" id="tab-menu" data-tab="menu" aria-selected="false" aria-controls="menuPanel">我的菜單</button>
+</div>
+<div id="formPanel" class="choices" role="tabpanel" aria-labelledby="tab-food"></div>
+<div id="menuPanel" role="tabpanel" aria-labelledby="tab-menu" hidden>
+<h2 style="margin:0 0 14px;font-size:21px">我的生活菜單</h2>
+<div id="menuList" class="menu-display"></div>
+<div class="field" style="margin-top:15px"><label for="goal">我想在生活中調整的一件事</label><textarea id="goal" placeholder="寫下具體、自己做得到的生活安排"></textarea></div>
+<div class="actions" style="margin-top:12px"><button id="copyMenu" class="action">複製生活菜單</button><button id="printMenu" class="action secondary">列印生活菜單</button></div>
+<p class="status-message" id="copyStatus" aria-live="polite"></p>
+</div>
+</section>
+</div>
+<aside class="right">
+<section class="card">
+<div class="topline"><span class="number">03</span><h2>觀察身體變化</h2></div>
+<div class="field"><label for="scenario">長期實驗情境</label><select id="scenario"><option value="stable">能量供應與需求大致相符</option><option value="storage" selected>長期能量儲存增加</option><option value="insufficient">長期能量供應不足</option><option value="muscle">肌力訓練＋充足營養及恢復</option></select></div>
+<div style="margin-top:13px"><div class="label">這樣的生活持續多久？</div><div class="timeline" role="radiogroup" aria-label="時間尺度" id="timeButtons"><button role="radio" data-days="1" aria-checked="false">一天</button><button role="radio" data-days="7" aria-checked="false">一週</button><button role="radio" data-days="30" aria-checked="true">一個月</button><button role="radio" data-days="90" aria-checked="false">三個月</button><button role="radio" data-days="180" aria-checked="false">半年</button></div></div>
+<div class="scene-status" aria-live="polite"><div><strong id="bodyStatus">脂肪組織增加示意</strong><p class="subtle" id="bodyNote"></p></div><span class="duration-pill" id="timeLabel">一個月</span></div>
+<div class="scene"><div class="duo"><div class="figure"><div class="f-label">起始</div><div id="baselineAvatar"></div><div class="caption">第 0 天</div></div><div class="figure"><div class="f-label">實驗結果</div><div id="resultAvatar"></div><div id="resultCaption" class="caption">一個月後</div></div></div></div>
+<p class="fineprint">輪廓由實驗情境示意，不是菜單計算的個人體型預測。</p>
+</section>
+</aside>
+</div>
+<details><summary>教師說明／模型依據</summary>
+<p>每日總消耗使用 NASEM 2023 年 3–18 歲、依性別與活動程度區分的 TEE 方程式；14–18 歲的 EER 為 TEE 加上研究設定的生長能量成本（20 kcal／日）。數字取約值、只供虛擬人物比較，不是個別學生的攝食目標。</p>
+<p>生活選項用於形成生活菜單；整日活動程度由獨立控制項設定。輪廓變化使用概念情境及視覺化時間分段，不依單餐、熱量差或體重資料預測脂肪量與肌肉量，不代表實際發生的時間、程度或三種結果互斥。能量供應不足可能妨礙生長並使肌肉流失。</p>
+<p>資料來源：<a href="https://www.nationalacademies.org/read/26818/chapter/7" target="_blank" rel="noopener noreferrer">Dietary Reference Intakes for Energy (2023), Chapter 5</a>。所有選擇均留在當前網頁，不上傳身體資料或生活紀錄。</p></details>
+</main>
+<footer>BODY LAB · 生活實驗與健康識能</footer>
+<script>
+'use strict';
+const profiles=[
+{id:'a',age:15,sex:'m',h:155,w:50},{id:'b',age:15,sex:'m',h:165,w:50},{id:'c',age:15,sex:'m',h:165,w:60},{id:'d',age:15,sex:'m',h:175,w:60},{id:'e',age:15,sex:'f',h:165,w:60},{id:'f',age:14,sex:'f',h:155,w:48},{id:'g',age:16,sex:'m',h:170,w:65},{id:'h',age:16,sex:'f',h:160,w:55},{id:'i',age:17,sex:'m',h:180,w:72},{id:'j',age:17,sex:'f',h:170,w:62}];
+const coeff={m:[[-447.51,3.68,13.01,13.15],[19.12,3.68,8.62,20.28],[-388.19,3.68,12.66,20.46],[-671.75,3.68,15.38,23.25]],f:[[55.59,-22.25,8.43,17.07],[-297.54,-22.25,12.77,14.73],[-189.55,-22.25,11.74,18.34],[-709.59,-22.25,18.22,14.25]]};
+const labels={food:'飲食安排',move:'活動安排',rest:'作息安排'};
+const groups={
+food:[
+['早餐主食','蛋餅','飯糰','三明治','鮪魚吐司','饅頭夾蛋','蘿蔔糕＋蛋','燒餅夾蛋','鐵板麵＋蛋','肉包','地瓜＋茶葉蛋','燕麥＋優格','粥＋配菜','漢堡'],
+['早餐飲品','無糖豆漿','牛奶','鮮奶茶','米漿','無糖茶','紅茶','白開水','優酪乳'],
+['上午點心','依飢餓感安排','水果','優格','堅果','麵包','茶葉蛋','牛奶'],
+['午餐主餐','學校營養午餐','雞腿便當','排骨便當','滷肉飯＋配菜','牛肉麵','米粉湯','咖哩飯','水餃','義大利麵','炒飯＋湯','烏龍麵','自助餐','飯捲','蔬食便當'],
+['午餐配菜','依餐點搭配','青菜','水果','豆腐','蛋','海帶','菇類','多種配菜'],
+['午餐飲品','白開水','無糖茶','牛奶','豆漿','果汁','紅茶','鮮奶茶'],
+['下午點心','依飢餓感安排','水果','水果＋優格','烤地瓜','御飯糰','麵包','餅乾','堅果＋牛奶','雞蛋糕','豆花'],
+['晚餐主餐','家常菜＋飯','雞腿便當','水餃＋湯','火鍋','牛肉麵','義大利麵','咖哩飯','自助餐','滷味＋主食','披薩','炒麵','魚肉套餐','蔬食套餐'],
+['晚餐配菜','依餐點搭配','綜合蔬菜','豆腐','蛋','水果','菇類','海帶','玉米'],
+['晚間點心','依飢餓感安排','水果','牛奶','優格','三明治','燕麥','堅果','其他點心'],
+['日常飲水','隨身水壺、適時補水','用餐時喝水','活動前後補水','有口渴就補水'],
+['份量安排','依飢餓和飽足感調整','依活動需求增補','用餐時可適度續添','先準備充足份量']],
+move:[
+['上學通勤','步行','搭公車或捷運','家長接送','騎腳踏車','步行＋大眾運輸'],
+['放學通勤','步行','搭公車或捷運','家長接送','騎腳踏車','步行＋大眾運輸'],
+['下課活動','聊天與休息','在走廊散步','戶外走動','打球或遊戲','伸展'],
+['校園掃除','擦桌椅','掃地','拖地','擦窗','整理教室','資源回收'],
+['樓層移動','使用樓梯','視需要搭電梯','同層移動'],
+['體育課','依課表安排','球類活動','跑步與田徑','體適能活動','舞蹈','游泳','休息或調整活動'],
+['放學活動','閱讀或興趣休閒','散步','騎腳踏車','籃球','排球','羽球','桌球','游泳','慢跑','跳舞','肌力訓練','其他運動'],
+['活動安排','依身體狀況調整','與同學一起活動','與家人一起活動','社團或球隊活動','輕鬆活動與休息交替'],
+['日常家事','整理房間','打掃地板','洗碗','洗衣與整理衣物','幫忙備餐','照顧寵物','其他家事'],
+['久坐間隔','起身活動一下','伸展','走動或喝水','安排休息時間']],
+rest:[
+['起床時間','06:00 前','06:00–06:30','06:30–07:00','07:00 後'],
+['睡眠時間','8 小時','9 小時','10 小時','7 小時','其他'],
+['就寢習慣','固定就寢時間','依課業安排','睡前整理隔日用品','睡前進行放鬆活動'],
+['課後讀書','安排讀書與休息','依作業量調整','與同學討論','補習或自主複習'],
+['螢幕休閒','安排使用與休息時間','觀看影片','遊戲','社群聊天','閱讀電子書'],
+['壓力調適','聽音樂','和朋友聊天','閱讀','散步','做喜歡的事','與師長或家人討論'],
+['運動後恢復','補充水分並正常用餐','伸展放鬆','休息並充分睡眠','依疲勞狀況調整'],
+['週末安排','家人活動','興趣與休閒','戶外活動','朋友聚會','充分休息']]
+};
+const state={person:'c',pal:1,scenario:'storage',days:30,tab:'food',menu:{}};
+const timeNames={1:'一天',7:'一週',30:'一個月',90:'三個月',180:'半年'};
+const $=id=>document.getElementById(id);
+const sexLabel=sex=>sex==='m'?'男生':'女生';
+for(const [group,fields] of Object.entries(groups))for(let i=0;i<fields.length;i++)state.menu[group+'-'+i]=fields[i][1];
+for(const p of profiles){const option=document.createElement('option');option.value=p.id;option.textContent='角色 '+p.id.toUpperCase()+' ｜ '+p.age+'歲'+sexLabel(p.sex)+'・'+p.h+' cm・'+p.w+' kg';$('person').append(option)}
+$('person').value=state.person;
+function getProfile(){return profiles.find(p=>p.id===state.person)}
+function estimate(p,pal){const [a,b,c,d]=coeff[p.sex][pal];const tee=a+b*p.age+c*p.h+d*p.w;return {tee,eer:tee+20}}
+function numberText(n){return '約 '+(Math.round(n/10)*10).toLocaleString('zh-TW')+'<span class="unit">kcal／日</span>'}
+function updateProfile(){
+const p=getProfile();$('profileData').replaceChildren(...[p.age+' 歲',sexLabel(p.sex),p.h+' cm',p.w+' kg'].map(s=>{const el=document.createElement('span');el.className='chip';el.textContent=s;return el}));
+const e=estimate(p,state.pal);$('tee').innerHTML=numberText(e.tee);$('eer').innerHTML=numberText(e.eer);renderBodies();
+}
+function renderFields(){
+const panel=$('formPanel');panel.replaceChildren();for(const [idx,f] of groups[state.tab].entries()){
+ const key=state.tab+'-'+idx;const div=document.createElement('div');div.className='field';
+ const label=document.createElement('label');label.htmlFor='field-'+key;label.textContent=f[0];
+ const sel=document.createElement('select');sel.id='field-'+key;sel.dataset.key=key;
+ for(const choice of f.slice(1)){const o=document.createElement('option');o.value=choice;o.textContent=choice;sel.append(o)}sel.value=state.menu[key];sel.addEventListener('change',()=>{state.menu[key]=sel.value});
+ div.append(label,sel);panel.append(div);
+}
+}
+function showTab(tab){state.tab=tab;for(const button of document.querySelectorAll('[data-tab]')){button.setAttribute('aria-selected',String(button.dataset.tab===tab));button.tabIndex=button.dataset.tab===tab?0:-1}
+$('formPanel').hidden=tab==='menu';$('menuPanel').hidden=tab!=='menu';$('formPanel').setAttribute('aria-labelledby','tab-'+tab);if(tab==='menu')renderMenu();else renderFields()}
+function renderMenu(){const list=$('menuList');list.replaceChildren();for(const [group,fields] of Object.entries(groups)){const block=document.createElement('section');block.className='menu-list';const h=document.createElement('h3');h.textContent=labels[group];const dl=document.createElement('dl');fields.forEach((f,i)=>{const dt=document.createElement('dt');dt.textContent=f[0];const dd=document.createElement('dd');dd.textContent=state.menu[group+'-'+i];dl.append(dt,dd)});block.append(h,dl);list.append(block)}}
+function menuText(){return ['我的生活菜單',...Object.entries(groups).flatMap(([g,fields])=>['\n【'+labels[g]+'】',...fields.map((f,i)=>f[0]+'：'+state.menu[g+'-'+i])]),'\n我想調整的一件事：'+($('goal').value.trim()||'')].join('\n')}
+function shapeParams(days,scenario){const stage=days>=180?2.2:days>=90?1.8:days>=30?1:0;return {fat:scenario==='storage'?stage*6:scenario==='insufficient'?-stage*3.5:0,muscle:scenario==='muscle'?stage*5:0}}
+function avatar(p,{fat,muscle},id){
+const shoulders=27+muscle*.8+fat*.2,waist=23+fat,hips=25+fat*.6,arms=11+muscle*.6+fat*.25,leg=15+fat*.25+muscle*.35;
+const scale=p.h/180,scaleX=0.96;
+return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 300" role="img" aria-label="虛擬人物輪廓"><defs><linearGradient id="'+id+'shirt" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#486f78"/><stop offset="1" stop-color="#28555a"/></linearGradient><linearGradient id="'+id+'skin" x1="0" x2="1"><stop stop-color="#dcae8e"/><stop offset="1" stop-color="#c99173"/></linearGradient></defs><ellipse cx="95" cy="288" rx="56" ry="6" fill="#d6e2dc"/><g transform="translate(95 283) scale('+scaleX+' '+scale+') translate(-95 -283)">'+
+'<path d="M'+(95-hips*.47)+' 195 L78 246 L76 272 M'+(95+hips*.47)+' 195 L112 246 L114 272" stroke="#637e84" stroke-width="'+(leg+4)+'" fill="none" stroke-linecap="round"/>'+
+'<path d="M66 270 q15 -5 20 0 v10 H61 q-3 -5 5 -10 Z M124 270 q-15 -5 -20 0 v10 H129 q3 -5 -5 -10 Z" fill="#28484a"/>'+
+'<path d="M'+(95-shoulders-1)+' 110 Q'+(95-waist-16)+' 143 '+(95-waist-14)+' 182 M'+(95+shoulders+1)+' 110 Q'+(95+waist+16)+' 143 '+(95+waist+14)+' 182" stroke="url(#'+id+'skin)" stroke-width="'+(arms+2)+'" stroke-linecap="round" fill="none"/>'+
+'<path d="M'+(95-shoulders)+' 96 Q'+(95-shoulders-11)+' 100 '+(95-shoulders-10)+' 122 L'+(95-waist-2)+' 143 Q'+(95-waist)+' 170 '+(95-hips)+' 191 Q95 202 '+(95+hips)+' 191 Q'+(95+waist)+' 170 '+(95+waist+2)+' 143 L'+(95+shoulders+10)+' 122 Q'+(95+shoulders+11)+' 100 '+(95+shoulders)+' 96 Q95 88 '+(95-shoulders)+' 96 Z" fill="url(#'+id+'shirt)"/>'+
+(muscle>0?'<path d="M'+(95-shoulders+5)+' 123 Q80 133 94 126 M'+(95+shoulders-5)+' 123 Q110 133 96 126 M95 134 V151" fill="none" stroke="#b6d4d1" opacity=".55" stroke-width="1.5" stroke-linecap="round"/>':'')+
+'<rect x="85" y="78" width="20" height="22" rx="6" fill="#cb977c"/>'+
+'<ellipse cx="95" cy="54" rx="33" ry="39" fill="url(#'+id+'skin)"/><path d="M62 50 Q53 10 95 13 Q134 10 128 49 Q108 32 98 37 Q77 46 62 50Z" fill="#253e44"/>'+
+'<path d="M75 54 q2 -3 7 0 M108 54 q5 -3 7 0" stroke="#253e44" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M91 68 Q95 71 99 68" stroke="#915f50" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></svg>';
+}
+function renderBodies(){
+const p=getProfile();const shape=shapeParams(state.days,state.scenario);$('baselineAvatar').innerHTML=avatar(p,{fat:0,muscle:0},'base');$('resultAvatar').innerHTML=avatar(p,shape,'result');
+const neutral=state.days<30||state.scenario==='stable';$('bodyStatus').textContent=neutral?'暫無明顯輪廓變化':state.scenario==='storage'?'脂肪組織增加・示意':state.scenario==='muscle'?'肌肉發展・示意':'輪廓變窄・示意';
+$('bodyNote').textContent=state.scenario==='insufficient'?'供應不足也可能造成肌肉流失。':'';
+$('timeLabel').textContent=timeNames[state.days];$('resultCaption').textContent=timeNames[state.days]+'後';
+for(const b of document.querySelectorAll('[data-days]')){const selected=Number(b.dataset.days)===state.days;b.setAttribute('aria-checked',String(selected));b.tabIndex=selected?0:-1}
+}
+$('person').addEventListener('change',e=>{state.person=e.target.value;updateProfile()});$('pal').addEventListener('change',e=>{state.pal=Number(e.target.value);updateProfile()});
+$('scenario').addEventListener('change',e=>{state.scenario=e.target.value;renderBodies()});
+for(const b of document.querySelectorAll('[data-days]'))b.addEventListener('click',()=>{state.days=Number(b.dataset.days);renderBodies()});
+for(const b of document.querySelectorAll('[data-tab]'))b.addEventListener('click',()=>showTab(b.dataset.tab));
+function keyboardGroup(container,selector,activate){
+ container.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;const buttons=[...container.querySelectorAll(selector)];const i=buttons.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;activate(buttons[n]);buttons[n].focus()})
+}
+keyboardGroup($('timeButtons'),'button',b=>b.click());keyboardGroup(document.querySelector('.steps'),'button',b=>b.click());
+$('copyMenu').addEventListener('click',async()=>{const str=menuText();try{await navigator.clipboard.writeText(str);$('copyStatus').textContent='已複製生活菜單'}catch{const area=document.createElement('textarea');area.value=str;document.body.append(area);area.select();let ok=false;try{ok=document.execCommand('copy')}catch{}area.remove();$('copyStatus').textContent=ok?'已複製生活菜單':'無法複製，請使用列印功能'}});
+$('printMenu').addEventListener('click',()=>window.print());
+showTab('food');updateProfile();
+</script>
+</body>
+</html>
