@@ -48,15 +48,51 @@ goals.forEach((x,i)=>{const o=node('option',x);o.value=String(i);go.append(o)});
 go.addEventListener('change',()=>{note.textContent=goalNotes[Number(go.value)];panel.hidden=false;root.querySelector('#daySubmit').hidden=false;});
 for(const [title,fields] of sections){const card=node('section','','plan-section');card.append(node('h3',title));const grid=node('div','','plan-grid');fields.forEach(([key,label,items])=>field(key,label,items,grid));if(title==='飲水')field(...other[0],grid);card.append(grid);panel.append(card);}
 for(const [title,fields] of [['運動',other.slice(1,3)],['其他活動與作息',other.slice(3)]]){const card=node('section','','plan-section');card.append(node('h3',title));const grid=node('div','','plan-grid');fields.forEach(x=>field(...x,grid));card.append(grid);panel.append(card);}
-let last=null;
+const loadingStyle=node('style');
+loadingStyle.textContent=`
+.plan-result.calculating{min-height:260px;display:grid;place-content:center;justify-items:center;gap:12px;background:#edf5e7;border-color:#d4e4d1}
+.calc-orbit{width:76px;height:76px;position:relative;border-radius:50%;border:5px solid #cfdfcd;border-top-color:#116b5b;border-right-color:#e0b65f;animation:bodyLabSpin .85s linear infinite;margin:6px auto}
+.calc-orbit:after{content:"";position:absolute;inset:12px;border:3px solid #d5e5d2;border-bottom-color:#116b5b;border-radius:50%;animation:bodyLabSpin 1.25s linear infinite reverse}
+.calc-title{font-size:23px;font-weight:850;color:#123e38;margin:0}
+.calc-status{color:#55716b;font-size:15px;font-weight:650;margin:0;min-height:24px}
+.calc-track{height:7px;width:min(250px,65vw);border-radius:99px;background:#d1e1ce;overflow:hidden}
+.calc-track span{display:block;height:100%;width:0%;background:#116b5b;border-radius:99px;transition:width .35s ease}
+@keyframes bodyLabSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.calc-orbit,.calc-orbit:after{animation:none!important}.calc-track span{transition:none!important}}
+`;
+document.head.append(loadingStyle);
+let last=null,calculating=false;
+const submitButton=root.querySelector('#daySubmit');
+const backButton=document.getElementById('backToExperiment');
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function showCalculation(){
+ result.replaceChildren();result.hidden=false;result.classList.add('calculating');result.setAttribute('aria-busy','true');
+ const orbit=node('div','','calc-orbit');orbit.setAttribute('aria-hidden','true');
+ const title=node('h3','正在計算評分…','calc-title');
+ const status=node('p','分析飲食安排','calc-status');
+ const track=node('div','','calc-track');track.setAttribute('aria-hidden','true');
+ const fill=node('span');track.append(fill);
+ result.append(orbit,title,status,track);
+ result.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
+ const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?180:600;
+ fill.style.width='30%';await pause(delay);
+ status.textContent='檢核身體活動與作息';fill.style.width='67%';await pause(delay);
+ status.textContent='彙整評分結果';fill.style.width='100%';await pause(delay);
+ result.classList.remove('calculating');result.removeAttribute('aria-busy');
+}
 function clearResult(){last=null;result.hidden=true;result.replaceChildren();}
 form.addEventListener('change',clearResult);
 function btn(label,fn){const b=node('button',label,'action');b.type='button';b.addEventListener('click',fn);return b;}
-form.addEventListener('submit',e=>{
- e.preventDefault();if(!form.reportValidity())return;
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(calculating||!form.reportValidity())return;
  const p=Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,Number(v.value)]));
  if(p.sport===0&&p.minutes>0){controls.minutes.setCustomValidity('未安排運動時，請選擇 0 分鐘。');controls.minutes.reportValidity();return;}
- const outcome=evaluate(p);last=outcome;result.replaceChildren();result.hidden=false;
+ calculating=true;last=null;form.inert=true;submitButton.disabled=true;if(backButton)backButton.disabled=true;
+ let outcome;
+ try{await showCalculation();outcome=evaluate(p);}
+ catch(err){console.error(err);result.classList.remove('calculating');result.removeAttribute('aria-busy');result.replaceChildren(node('p','評分未完成，請再試一次。'));return;}
+ finally{calculating=false;form.inert=false;submitButton.disabled=false;if(backButton)backButton.disabled=false;}
+ last=outcome;result.replaceChildren();result.hidden=false;
  result.append(node('h3',outcome.passed?'恭喜通關！':'再試一次！'),node('div',outcome.score+' / 100','plan-score'));
  if(outcome.passed){result.append(node('p','你已完成健康生活規劃挑戰。請下載通關獎盃圖片，並上傳到老師指定的 Padlet。'));const status=node('p','','status-message');const download=btn('下載通關獎盃 PNG',()=>{if(last!==outcome||!last.passed)return;runExport(download,status,()=>savePng(trophy(outcome.score),'BODY_LAB_通關獎盃.png'));});result.append(download,status);}
  else {result.append(node('p','下列向度尚未達標，請重新思考整天的生活安排。'));const ul=node('ul');outcome.unmet.forEach(x=>ul.append(node('li',x)));result.append(ul,btn('再來一次',()=>{clearResult();panel.scrollIntoView({behavior:'smooth',block:'start'});}));}
