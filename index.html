@@ -18,7 +18,7 @@
 <body>
 <header><div class="brand"><div class="mark" aria-hidden="true">B</div><div><small>BODY LAB / HEALTH SCIENCE</small><h1>身體變化實驗室</h1></div></div><span class="header-tag">九年級健康教育</span></header>
 <main>
-<div class="shell">
+<div class="shell" id="experimentPage">
 <div class="stack">
 <section class="card" id="profileCard">
 <div class="topline"><span class="number">01</span><h2>選擇虛擬人物</h2></div>
@@ -63,19 +63,19 @@
 </section>
 </aside>
 </div>
-<div class="planner-launch"><button type="button" class="action" id="startDayPlanner">開始規劃我的一天 →</button></div>
+<div class="planner-launch" id="plannerLaunch"><button type="button" class="action" id="startDayPlanner">開始規劃我的一天 →</button></div>
 <section class="card" id="dayPlanner" hidden>
 <div class="topline"><span class="number">04</span><h2>規劃我的一天</h2></div>
-<p>為虛擬人物安排一天的健康生活，挑戰 80 分以上。分數評估生活安排，不評價任何人的身材或體重。</p>
+<div class="actions" style="margin-bottom:16px"><button type="button" class="action secondary" id="backToExperiment">← 回到身體變化實驗室</button></div>
 <form>
 <div class="field"><label for="dayGoal">選擇虛擬人物的目標</label><select id="dayGoal" required><option value="" selected disabled>請選擇目標</option></select></div>
-<p id="dayGoalNote" class="subtle" aria-live="polite"></p>
+<p id="dayGoalNote" hidden></p>
 <div id="dayFields" hidden></div>
 <button class="action" id="daySubmit" type="submit" hidden>完成規劃，開始評分</button>
 </form>
 <div id="dayResult" class="plan-result" aria-live="polite" hidden></div>
 </section>
-<details><summary>教師說明／模型依據</summary>
+<details id="teacherNotes"><summary>教師說明／模型依據</summary>
 <p>每日總消耗使用 NASEM 2023 年 3–18 歲、依性別與活動程度區分的 TEE 方程式；14–18 歲的 EER 為 TEE 加上研究設定的生長能量成本（20 kcal／日）。數字取約值、只供虛擬人物比較，不是個別學生的攝食目標。</p>
 <p>生活選項用於形成生活菜單；整日活動程度由獨立控制項設定。輪廓變化使用概念情境及視覺化時間分段，不依單餐、熱量差或體重資料預測脂肪量與肌肉量，不代表實際發生的時間、程度或三種結果互斥。能量供應不足可能妨礙生長並使肌肉流失。</p>
 <p>資料來源：<a href="https://www.nationalacademies.org/read/26818/chapter/7" target="_blank" rel="noopener noreferrer">Dietary Reference Intakes for Energy (2023), Chapter 5</a>。所有選擇均留在當前網頁，不上傳身體資料或生活紀錄。</p>
@@ -331,5 +331,11 @@ $('downloadResult').addEventListener('click',()=>runExport($('downloadResult'),$
 showTab('food');updateProfile();
 </script>
 <script src="day-planner.js"></script>
+<script>
+(()=>{const experiment=document.getElementById("experimentPage"),launch=document.getElementById("plannerLaunch"),planner=document.getElementById("dayPlanner"),notes=document.getElementById("teacherNotes"),back=document.getElementById("backToExperiment"),start=document.getElementById("startDayPlanner");
+function changePage(planning){experiment.hidden=planning;launch.hidden=planning;notes.hidden=planning;planner.hidden=!planning;window.scrollTo({top:0,behavior:"instant"});(planning?document.getElementById("dayGoal"):start).focus({preventScroll:true});}
+start.addEventListener("click",()=>changePage(true));back.addEventListener("click",()=>changePage(false));
+})();
+</script>
 </body>
 </html>
