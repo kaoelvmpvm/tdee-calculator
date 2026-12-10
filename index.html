@@ -11,6 +11,8 @@
 @media(max-width:850px){header{padding:18px 16px}.header-tag{display:none}main{padding:15px 12px 28px}.shell{grid-template-columns:1fr}.right{position:static;grid-row:1;grid-template-columns:1fr}.figure svg{height:200px}.card{padding:16px}.right .card{padding:14px}.topline{margin-bottom:12px}}
 @media(max-width:425px){:root{font-size:14px}.mark{width:39px;height:39px;font-size:21px}.choices{gap:10px}.steps{gap:4px}.steps button{font-size:12px;padding:9px 6px}.figure svg{height:178px}.scene-status strong{font-size:15px}.timeline button{font-size:11px}.metric .num{font-size:25px}.card{padding:13px}select{font-size:13px;padding:8px 6px}.header h1{font-size:20px}}
 @media print{header,footer,.right,#profileCard,.steps,.topline,.actions,.status-message,details{display:none!important}body,main{background:white;margin:0;padding:0}.shell,.stack,.card{display:block;max-width:none;border:0;box-shadow:none;padding:0}#menuPanel{display:block!important}#formPanel{display:none!important}.menu-list{break-inside:avoid}textarea{border:0;resize:none}}
+
+[hidden]{display:none!important}input[type=number]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:white;color:var(--ink);font:inherit}.profile-inputs,.plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.plan-section{border:1px solid var(--line);border-radius:15px;padding:16px;margin:14px 0;background:#f9fcfa}.plan-section h3{margin:0 0 12px;font-size:19px}.plan-score{font-size:clamp(42px,8vw,68px);font-weight:900;color:var(--primary);line-height:1.25}.plan-result{background:var(--accent);padding:22px;border-radius:16px;margin-top:18px}.plan-result li{margin:6px 0}.planner-launch{margin:20px 0;text-align:center}.planner-launch .action{min-height:50px;width:min(100%,420px);font-size:19px}.plan-result .action{margin-top:12px}#dayPlanner{scroll-margin-top:18px;margin:20px 0}#dayGoalNote{min-height:1.5em}button:disabled{opacity:.5;cursor:not-allowed}@media(max-width:560px){.profile-inputs,.plan-grid{grid-template-columns:1fr}}@media print{#dayPlanner,.planner-launch{display:none!important}}
 </style>
 </head>
 <body>
@@ -21,7 +23,13 @@
 <section class="card" id="profileCard">
 <div class="topline"><span class="number">01</span><h2>選擇虛擬人物</h2></div>
 <div class="profile-wrap">
-<div class="field"><label for="person">人物設定</label><select id="person"></select></div>
+<p class="subtle">請設定虛擬人物，可使用假設資料，不需填寫真實身高或體重。</p>
+<div class="profile-inputs">
+<div class="field"><label for="person">性別</label><select id="person"><option value="m">男生</option><option value="f">女生</option></select></div>
+<div class="field"><label for="profileAge">年齡</label><select id="profileAge"><option>14</option><option selected>15</option><option>16</option><option>17</option><option>18</option></select></div>
+<div class="field"><label for="profileHeight">身高（cm）</label><input id="profileHeight" type="number" min="100" max="220" step="0.1" value="165" inputmode="decimal" required></div>
+<div class="field"><label for="profileWeight">體重（kg）</label><input id="profileWeight" type="number" min="20" max="200" step="0.1" value="60" inputmode="decimal" required></div>
+</div><p id="profileError" class="status-message" aria-live="polite"></p>
 <div class="profile-data" id="profileData" aria-live="polite"></div>
 <div class="field"><label for="pal">整日身體活動程度</label><select id="pal"><option value="0">活動較少</option><option value="1" selected>低度活動</option><option value="2">活躍</option><option value="3">非常活躍</option></select></div>
 <div class="metrics" aria-live="polite"><div class="metric"><div class="mlabel">每日估計消耗（TEE）</div><div class="num" id="tee">—</div></div><div class="metric"><div class="mlabel">每日估計需求（EER）</div><div class="num" id="eer">—</div></div></div>
@@ -55,16 +63,28 @@
 </section>
 </aside>
 </div>
+<div class="planner-launch"><button type="button" class="action" id="startDayPlanner">開始規劃我的一天 →</button></div>
+<section class="card" id="dayPlanner" hidden>
+<div class="topline"><span class="number">04</span><h2>規劃我的一天</h2></div>
+<p>為虛擬人物安排一天的健康生活，挑戰 80 分以上。分數評估生活安排，不評價任何人的身材或體重。</p>
+<form>
+<div class="field"><label for="dayGoal">選擇虛擬人物的目標</label><select id="dayGoal" required><option value="" selected disabled>請選擇目標</option></select></div>
+<p id="dayGoalNote" class="subtle" aria-live="polite"></p>
+<div id="dayFields" hidden></div>
+<button class="action" id="daySubmit" type="submit" hidden>完成規劃，開始評分</button>
+</form>
+<div id="dayResult" class="plan-result" aria-live="polite" hidden></div>
+</section>
 <details><summary>教師說明／模型依據</summary>
 <p>每日總消耗使用 NASEM 2023 年 3–18 歲、依性別與活動程度區分的 TEE 方程式；14–18 歲的 EER 為 TEE 加上研究設定的生長能量成本（20 kcal／日）。數字取約值、只供虛擬人物比較，不是個別學生的攝食目標。</p>
 <p>生活選項用於形成生活菜單；整日活動程度由獨立控制項設定。輪廓變化使用概念情境及視覺化時間分段，不依單餐、熱量差或體重資料預測脂肪量與肌肉量，不代表實際發生的時間、程度或三種結果互斥。能量供應不足可能妨礙生長並使肌肉流失。</p>
-<p>資料來源：<a href="https://www.nationalacademies.org/read/26818/chapter/7" target="_blank" rel="noopener noreferrer">Dietary Reference Intakes for Energy (2023), Chapter 5</a>。所有選擇均留在當前網頁，不上傳身體資料或生活紀錄。</p></details>
+<p>資料來源：<a href="https://www.nationalacademies.org/read/26818/chapter/7" target="_blank" rel="noopener noreferrer">Dietary Reference Intakes for Energy (2023), Chapter 5</a>。所有選擇均留在當前網頁，不上傳身體資料或生活紀錄。</p>
+<p>第二階段採國健署<a href="https://www.hpa.gov.tw/Pages/List.aspx?nodeid=1208" target="_blank" rel="noopener">每日飲食指南（107年版）</a>與<a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=544&amp;pid=728" target="_blank" rel="noopener">每日飲食建議量</a>之固定示範份量，以及<a href="https://www.mohw.gov.tw/fp-3794-41290-1.html" target="_blank" rel="noopener">兒童健康體位建議</a>設計教學量表。六類食物各10分，規律用餐、飲水、活動、作息各10分；三餐缺漏、任一類低於示範份量一半或未妥善安排飲水時最高79分。活動以中等費力以上累積60分鐘作示範，睡眠以青少年8–10小時作教學參考。食物份量為常見餐點的教學估計，並非精確營養成分分析，分數及80分門檻不是官方健康評量。所有目標均使用同一健康基礎，不計算個人減重、減脂熱量或運動抵銷飲食。通關圖不含身高、體重、性別或目標，也不是防偽證書。</p></details>
 </main>
 <footer>BODY LAB · 生活實驗與健康識能</footer>
 <script>
 'use strict';
-const profiles=[
-{id:'a',age:15,sex:'m',h:155,w:50},{id:'b',age:15,sex:'m',h:165,w:50},{id:'c',age:15,sex:'m',h:165,w:60},{id:'d',age:15,sex:'m',h:175,w:60},{id:'e',age:15,sex:'f',h:165,w:60},{id:'f',age:14,sex:'f',h:155,w:48},{id:'g',age:16,sex:'m',h:170,w:65},{id:'h',age:16,sex:'f',h:160,w:55},{id:'i',age:17,sex:'m',h:180,w:72},{id:'j',age:17,sex:'f',h:170,w:62}];
+const profile={id:'virtual',age:15,sex:'m',h:165,w:60};
 const coeff={m:[[-447.51,3.68,13.01,13.15],[19.12,3.68,8.62,20.28],[-388.19,3.68,12.66,20.46],[-671.75,3.68,15.38,23.25]],f:[[55.59,-22.25,8.43,17.07],[-297.54,-22.25,12.77,14.73],[-189.55,-22.25,11.74,18.34],[-709.59,-22.25,18.22,14.25]]};
 const labels={food:'飲食安排',move:'活動安排',rest:'作息安排'};
 const groups={
@@ -102,17 +122,19 @@ rest:[
 ['運動後恢復','補充水分並正常用餐','伸展放鬆','休息並充分睡眠','依疲勞狀況調整'],
 ['週末安排','家人活動','興趣與休閒','戶外活動','朋友聚會','充分休息']]
 };
-const state={person:'c',pal:1,scenario:'storage',days:30,tab:'food',menu:{}};
+const state={pal:1,scenario:'storage',days:30,tab:'food',menu:{}};
 const timeNames={1:'一天',7:'一週',30:'一個月',90:'三個月',180:'半年'};
 const $=id=>document.getElementById(id);
 const sexLabel=sex=>sex==='m'?'男生':'女生';
+for(const f of groups.food){if(f[0].includes('飲品')||f[0]==='日常飲水'){for(const drink of ['不喝','白開水','含糖茶','無糖茶','代糖飲料','乳製品（牛奶、無糖優酪乳）'])if(!f.includes(drink))f.push(drink);}else if(f[0]!=='份量安排'&&!f.includes('不吃'))f.push('不吃');}
 for(const [group,fields] of Object.entries(groups))for(let i=0;i<fields.length;i++)state.menu[group+'-'+i]=fields[i][1];
-for(const p of profiles){const option=document.createElement('option');option.value=p.id;option.textContent='角色 '+p.id.toUpperCase()+' ｜ '+p.age+'歲'+sexLabel(p.sex)+'・'+p.h+' cm・'+p.w+' kg';$('person').append(option)}
-$('person').value=state.person;
-function getProfile(){return profiles.find(p=>p.id===state.person)}
+function getProfile(){return profile;}
 function estimate(p,pal){const [a,b,c,d]=coeff[p.sex][pal];const tee=a+b*p.age+c*p.h+d*p.w;return {tee,eer:tee+20}}
 function numberText(n){return '約 '+(Math.round(n/10)*10).toLocaleString('zh-TW')+'<span class="unit">kcal／日</span>'}
 function updateProfile(){
+const valid=['profileHeight','profileWeight'].every(id=>$(id).checkValidity());$('profileError').textContent=valid?'':'請輸入合理的虛擬人物身高及體重。';$('downloadResult').disabled=!valid;$('startDayPlanner').disabled=!valid;
+if(!valid){$('tee').textContent='—';$('eer').textContent='—';return;}
+Object.assign(profile,{sex:$('person').value,age:Number($('profileAge').value),h:Number($('profileHeight').value),w:Number($('profileWeight').value)});
 const p=getProfile();$('profileData').replaceChildren(...[p.age+' 歲',sexLabel(p.sex),p.h+' cm',p.w+' kg'].map(s=>{const el=document.createElement('span');el.className='chip';el.textContent=s;return el}));
 const e=estimate(p,state.pal);$('tee').innerHTML=numberText(e.tee);$('eer').innerHTML=numberText(e.eer);renderBodies();
 }
@@ -140,7 +162,9 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 300" role="img"
 '<path d="M'+(95-shoulders)+' 96 Q'+(95-shoulders-11)+' 100 '+(95-shoulders-10)+' 122 L'+(95-waist-2)+' 143 Q'+(95-waist)+' 170 '+(95-hips)+' 191 Q95 202 '+(95+hips)+' 191 Q'+(95+waist)+' 170 '+(95+waist+2)+' 143 L'+(95+shoulders+10)+' 122 Q'+(95+shoulders+11)+' 100 '+(95+shoulders)+' 96 Q95 88 '+(95-shoulders)+' 96 Z" fill="url(#'+id+'shirt)"/>'+
 (muscle>0?'<path d="M'+(95-shoulders+5)+' 123 Q80 133 94 126 M'+(95+shoulders-5)+' 123 Q110 133 96 126 M95 134 V151" fill="none" stroke="#b6d4d1" opacity=".55" stroke-width="1.5" stroke-linecap="round"/>':'')+
 '<rect x="85" y="78" width="20" height="22" rx="6" fill="#cb977c"/>'+
-'<ellipse cx="95" cy="54" rx="33" ry="39" fill="url(#'+id+'skin)"/><path d="M62 50 Q53 10 95 13 Q134 10 128 49 Q108 32 98 37 Q77 46 62 50Z" fill="#253e44"/>'+
+(p.sex==='f'?'<path d="M57 53 Q53 8 95 8 Q137 8 133 55 L139 103 Q123 111 112 91 L78 91 Q65 111 51 103 Z" fill="#253e44"/>':'')+
+'<ellipse cx="95" cy="54" rx="33" ry="39" fill="url(#'+id+'skin)"/>'+
+(p.sex==='f'?'<path d="M62 55 Q54 12 95 12 Q136 10 129 55 Q113 48 100 25 Q85 48 62 55Z" fill="#253e44"/>':'<path d="M62 50 Q53 10 95 13 Q134 10 128 49 Q108 32 98 37 Q77 46 62 50Z" fill="#253e44"/>')+
 '<path d="M75 54 q2 -3 7 0 M108 54 q5 -3 7 0" stroke="#253e44" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M91 68 Q95 71 99 68" stroke="#915f50" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></svg>';
 }
 function renderBodies(){
@@ -150,7 +174,7 @@ $('bodyNote').textContent=state.scenario==='insufficient'?'供應不足也可能
 $('timeLabel').textContent=timeNames[state.days];$('resultCaption').textContent=timeNames[state.days]+'後';
 for(const b of document.querySelectorAll('[data-days]')){const selected=Number(b.dataset.days)===state.days;b.setAttribute('aria-checked',String(selected));b.tabIndex=selected?0:-1}
 }
-$('person').addEventListener('change',e=>{state.person=e.target.value;updateProfile()});$('pal').addEventListener('change',e=>{state.pal=Number(e.target.value);updateProfile()});
+for(const id of ['person','profileAge','profileHeight','profileWeight'])$(id).addEventListener('input',updateProfile);$('pal').addEventListener('change',e=>{state.pal=Number(e.target.value);updateProfile()});
 $('scenario').addEventListener('change',e=>{state.scenario=e.target.value;renderBodies()});
 for(const b of document.querySelectorAll('[data-days]'))b.addEventListener('click',()=>{state.days=Number(b.dataset.days);renderBodies()});
 for(const b of document.querySelectorAll('[data-tab]'))b.addEventListener('click',()=>showTab(b.dataset.tab));
@@ -267,7 +291,7 @@ async function renderResultImage(){
  const {canvas,ctx,w,h}=makeCanvas(1200,1190);
  imageHeader(ctx,w,'身體變化實驗結果','虛擬人物  /  長期生活情境');
  rounded(ctx,38,184,w-76,130,18,exportColors.paper);
- canvasText(ctx,'角色 '+p.id.toUpperCase(),62,205,27,800,exportColors.primary);
+ canvasText(ctx,'虛擬人物設定',62,205,27,800,exportColors.primary);
  canvasText(ctx,p.age+'歲'+sexLabel(p.sex)+'・'+p.h+' cm・'+p.w+' kg',62,246,29,700);
  canvasText(ctx,'整日活動程度：'+exportPal[pal],650,246,25,600,exportColors.muted);
  metricExport(ctx,38,330,552,'每日估計消耗（TEE）',estimates.tee);
@@ -306,5 +330,6 @@ $('downloadResult').addEventListener('click',()=>runExport($('downloadResult'),$
 
 showTab('food');updateProfile();
 </script>
+<script src="day-planner.js"></script>
 </body>
 </html>
