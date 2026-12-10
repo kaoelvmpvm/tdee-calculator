@@ -16,19 +16,20 @@ const sections=[['早餐',[['b','主餐',breakfasts],['bs','配菜',sides],['bd'
 const foodFields=sections.flatMap(x=>x[1]);
 const other=[['water','全天白開水（含用餐時的水）',['未安排','少於 500 mL','500–999 mL','1,000–1,499 mL','1,500 mL 以上，依活動、天氣及需求調整']],['sport','運動種類',['未安排','健走','慢跑','騎腳踏車','籃球','羽球','游泳','舞蹈','適量肌力訓練','其他適合自己的中等費力活動']],['minutes','運動中等費力以上時間',['0 分鐘','15 分鐘','30 分鐘','45 分鐘','60 分鐘以上']],['daily','其他活動（不重複計入運動）',['久坐為主','輕鬆走動或家事','快走通勤或活動 15 分鐘','快走通勤或活動 30 分鐘','快走通勤或活動 45 分鐘']],['breaks','久坐時的安排',['未安排','定時起身活動與休息']],['sleep','睡眠安排',['少於 7 小時','7 至未滿 8 小時','8–10 小時','超過 10 小時']]];
 const targets=[3,6,1.5,4,3,6];
-const dimensions=['全穀雜糧與膳食纖維','豆魚蛋肉與蛋白質來源','乳品與鈣質來源','蔬菜與微量營養素來源','水果與微量營養素來源','油脂與堅果種子','規律用餐','飲水與飲品選擇','身體活動','作息與休息'];
+const dimensions=['全穀雜糧與膳食纖維','豆魚蛋肉與蛋白質來源','乳品與鈣質來源','蔬菜與微量營養素來源','水果與微量營養素來源','油脂與堅果種子','規律用餐','飲水與少糖選擇','身體活動','作息與休息'];
 function evaluate(p){
  const totals=Array(8).fill(0);
  foodFields.forEach(([key,,items])=>{const entry=items[p[key]]||items[0];entry.v.forEach((n,i)=>totals[i]+=n);});
  const cap=(a,b)=>Math.min(1,a/b);
  const points=targets.map((t,i)=>Math.round(10*cap(totals[i],t)));
  points[0]=Math.round(8*cap(totals[0],targets[0])+2*cap(totals[6],targets[0]/3));
- points[5]=Math.round(7*cap(totals[5],targets[5])+3*cap(totals[7],1));
+ points[5]=Math.max(0,Math.round(7*cap(totals[5],targets[5])+3*cap(totals[7],1)-Math.max(0,totals[5]-targets[5]-1)));
  const meals=['b','l','d'].filter(k=>p[k]>0).length;
  points.push(Math.round(10*meals/3));
  const sweet=['bd','ld','dd','drink'].filter(k=>[3,8].includes(p[k])).length;
  const diet=['bd','ld','dd','drink'].filter(k=>p[k]===4).length;
- points.push(Math.max(0,Math.round(7*([0,250,750,1250,1500][p.water]||0)/1500)+Math.max(0,3-sweet*2-diet)));
+ const sweetSnacks=['s1','s2','s3'].filter(k=>[8,9].includes(p[k])).length;
+ points.push(Math.max(0,Math.round(7*([0,250,750,1250,1500][p.water]||0)/1500)+(p.water>0?Math.max(0,3-sweet*2-diet-sweetSnacks):0)));
  const mins=(p.sport>0?([0,15,30,45,60][p.minutes]||0):0)+([0,0,15,30,45][p.daily]||0);
  points.push(Math.round(10*cap(mins,60)));
  points.push((p.breaks===1?4:0)+(p.sleep===2?6:p.sleep===1||p.sleep===3?3:0));
